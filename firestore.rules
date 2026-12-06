@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.contentAdmin == true;
+    }
+    function validActivity(id) {
+      let d = request.resource.data;
+      let base = 'activity-media/' + id + '/[a-zA-Z0-9-]+';
+      return d.keys().hasAll(['title','caption','alt','category','eventDate','kind','status','mediaPath','posterPath','captionsPath','transcript','silentVideo','permissionConfirmed','featured','revision','createdBy','createdAt','updatedAt'])
+        && d.keys().hasOnly(['title','caption','alt','category','eventDate','kind','status','mediaPath','posterPath','captionsPath','transcript','silentVideo','permissionConfirmed','featured','revision','createdBy','createdAt','updatedAt'])
+        && d.title is string && d.title.size() >= 3 && d.title.size() <= 100
+        && d.caption is string && d.caption.size() >= 3 && d.caption.size() <= 700
+        && d.alt is string && d.alt.size() >= 5 && d.alt.size() <= 180
+        && d.category in ['Creative play','Little discoveries','Story time','Friendship','Celebrations','Outdoor play']
+        && d.eventDate is string && d.eventDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.kind in ['image','video'] && d.status in ['draft','published','archived']
+        && d.mediaPath is string && d.mediaPath.matches('^' + base + '\\.(webp|jpg|jpeg|png|mp4|webm)$')
+        && d.posterPath is string && (d.posterPath == '' || d.posterPath.matches('^' + base + '\\.webp$'))
+        && d.captionsPath is string && (d.captionsPath == '' || d.captionsPath.matches('^' + base + '\\.vtt$'))
+        && d.transcript is string && d.transcript.size() <= 2000
+        && d.silentVideo is bool && d.permissionConfirmed is bool && d.featured is bool
+        && d.revision is int && d.revision >= 1
+        && d.createdBy == request.auth.uid
+        && d.createdAt is timestamp && d.updatedAt == request.time
+        && (d.status != 'published' || d.permissionConfirmed == true)
+        && (d.kind != 'image' || (d.posterPath == '' && d.captionsPath == '' && d.transcript == ''))
+        && (d.kind != 'video' || d.status != 'published' || (d.posterPath != '' && d.transcript.size() >= 10 && (d.silentVideo == true || d.captionsPath != '')));
+    }
+    match /activities/{id} {
+      allow get: if admin() || resource.data.status == 'published';
+      allow list: if admin() || (resource.data.status == 'published' && request.query.limit != null && request.query.limit <= 30);
+      allow create: if admin() && validActivity(id) && request.resource.data.createdAt == request.time && request.resource.data.revision == 1;
+      allow update: if admin() && validActivity(id) && request.resource.data.createdAt == resource.data.createdAt && request.resource.data.createdBy == resource.data.createdBy && request.resource.data.revision == resource.data.revision + 1;
+      allow delete: if admin();
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

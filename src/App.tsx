@@ -1,4 +1,6 @@
-import { useRef, useState, type FormEvent } from "react";
+import { lazy, Suspense, useRef, useState, type FormEvent } from "react";
+import "./activities/gallery.css";
+const ActivityGallery = lazy(() => import("./activities/ActivityGallery"));
 import {
   IonApp,
   IonButton,
@@ -126,7 +128,7 @@ const dayParts = [
     label: "A happy hello",
     title: "A familiar face. A fresh start.",
     body: "A warm welcome makes room for a little courage. Settling in, finding a favorite activity, and reconnecting with friends can turn a goodbye into a good beginning.",
-    image: "/images/together.webp",
+    image: "/images/inclusive/classroom.webp",
     alt: "An educator joining children at a play table",
     icon: sunnyOutline,
     tag: "CONNECTION COMES FIRST",
@@ -144,7 +146,7 @@ const dayParts = [
     label: "A little reset",
     title: "Room to slow down, too.",
     body: "Little explorers need a gentler pace sometimes. Quiet stories, a cozy pause, and a chance to recharge belong alongside all the excitement of growing.",
-    image: "/images/storytime.webp",
+    image: "/images/inclusive/friends.webp",
     alt: "Children sharing a story with an educator",
     icon: bookOutline,
     tag: "A BALANCE OF PLAY & PAUSE",
@@ -153,7 +155,7 @@ const dayParts = [
     label: "More to share",
     title: "Little stories to bring home.",
     body: "A new song, a kind gesture, a proud “I did it!” The small moments are the big moments. A conversation with Mama Sy is a lovely way to stay connected.",
-    image: "/images/play.webp",
+    image: "/images/inclusive/art.webp",
     alt: "Children and an educator enjoying colorful play activities",
     icon: heartOutline,
     tag: "GROWING TOGETHER",
@@ -252,6 +254,7 @@ export default function App() {
                 <a href="#about">Our story</a>
                 <a href="#learning">Growing & learning</a>
                 <a href="#day">A day here</a>
+                <a href="#activities">Activities</a>
                 <a href="#questions">FAQs</a>
               </div>
               <IonButton className="button nav-visit" onClick={openVisit}>
@@ -286,6 +289,9 @@ export default function App() {
               </a>
               <a href="#day" onClick={navigate}>
                 A day here
+              </a>
+              <a href="#activities" onClick={navigate}>
+                Activities
               </a>
               <a href="#questions" onClick={navigate}>
                 FAQs
@@ -343,10 +349,10 @@ export default function App() {
                   <div className="hero-orbit" />
                   <div className="hero-photo">
                     <img
-                      src="/images/hero.webp"
-                      width="1400"
-                      height="934"
-                      alt="Two young children discovering colorful building blocks together"
+                      src="/images/inclusive/art.webp"
+                      width="1200"
+                      height="800"
+                      alt="Children painting together, each exploring their own creativity"
                       fetchPriority="high"
                     />
                   </div>
@@ -402,9 +408,9 @@ export default function App() {
                 <div className="about-art">
                   <img
                     className="about-photo"
-                    src="/images/together.webp"
-                    width="1000"
-                    height="667"
+                    src="/images/inclusive/classroom.webp"
+                    width="1400"
+                    height="935"
                     alt="Children and an educator sharing a creative play activity"
                     loading="lazy"
                   />
@@ -434,7 +440,9 @@ export default function App() {
                   <p>
                     That’s the heart of Children Universe. Here in Southwest
                     Philadelphia, we believe childhood deserves space for
-                    curiosity, kindness, and the everyday magic of play.
+                    curiosity, kindness, and the everyday magic of play. Every
+                    family, every background, and every little personality
+                    belongs.
                   </p>
                   <div className="owner">
                     <div className="owner-mark" aria-hidden="true">
@@ -630,6 +638,9 @@ export default function App() {
               </div>
             </section>
 
+            <Suspense fallback={<div className="activities-loading" />}>
+              <ActivityGallery />
+            </Suspense>
             <section className="hello-banner">
               <div className="container hello-inner">
                 <Sun />
@@ -817,6 +828,7 @@ export default function App() {
                 <button onClick={() => setPrivacyOpen(true)}>
                   Privacy & photo credits
                 </button>
+                <a href="/admin">Mama Sy’s studio</a>
                 <a href="#home">Back to the top</a>
               </div>
             </div>
@@ -1037,34 +1049,46 @@ export default function App() {
               and rates apply.
             </p>
             <p>
-              Firebase Hosting serves this website and may process standard
-              technical request information. Map links open Google Maps. These
-              providers have their own privacy policies.
+              Firebase serves this website and its activity gallery. Only the
+              authorized owner signs in to manage content; visitors do not need
+              an account. Firebase may process standard technical request
+              information. Map links open Google Maps. These providers have
+              their own privacy policies.
             </p>
             <h3>About the photography</h3>
             <p>
-              The photographs illustrate early childhood play and learning. They
-              do not show Children Universe, its children, its facilities, or
-              Mama Sy.
+              The welcome-page photos and activity cards labeled “Illustrative
+              inspiration” are stock photography, not images of Children
+              Universe or its families. Activities shared by Mama Sy are labeled
+              separately and are published on this public website with her
+              permission confirmation.
             </p>
             <p>
-              Photography by{" "}
+              Illustrative photography is from Pexels, including{" "}
               <a
-                href="https://www.pexels.com/photo/two-boys-playing-with-wooden-blocks-in-a-room-8612970/"
+                href="https://www.pexels.com/photo/focused-multiethnic-kids-creating-paintings-with-watercolors-5063465/"
                 target="_blank"
                 rel="noreferrer"
               >
-                Yan Krukau
-              </a>{" "}
-              and{" "}
-              <a
-                href="https://www.pexels.com/photo/a-woman-playing-with-the-children-in-the-school-8535183/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Ksenia Chernaya
+                children painting together
               </a>
-              , via Pexels. Used under the{" "}
+              ,{" "}
+              <a
+                href="https://www.pexels.com/photo/teachers-with-their-pupils-in-a-classroom-8422126/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                a shared classroom moment
+              </a>
+              , and{" "}
+              <a
+                href="https://www.pexels.com/photo/children-in-a-classroom-8363783/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                learning with friends
+              </a>
+              . Used under the{" "}
               <a
                 href="https://www.pexels.com/license/"
                 target="_blank"
@@ -1072,7 +1096,8 @@ export default function App() {
               >
                 Pexels license
               </a>
-              .
+              . Photo source links for all stock images are also included in our
+              source repository.
             </p>
             <h3>Questions?</h3>
             <p>

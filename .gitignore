@@ -13,3 +13,6 @@ test-results/
 *.local
 
 *.tsbuildinfo
+
+*-debug.log
+*.log

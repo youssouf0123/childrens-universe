@@ -9,9 +9,30 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   projects: [
-    { name: "desktop", use: { viewport: { width: 1440, height: 1000 } } },
+    {
+      name: "desktop",
+      testIgnore: "**/studio.spec.ts",
+      use: { viewport: { width: 1440, height: 1000 } },
+    },
     {
       name: "mobile",
+      testIgnore: "**/studio.spec.ts",
+      use: {
+        ...devices["iPhone 13"],
+        defaultBrowserType: "chromium",
+        channel: "chrome",
+      },
+    },
+    {
+      name: "studio-desktop",
+      testMatch: "**/studio.spec.ts",
+      dependencies: ["desktop", "mobile"],
+      use: { viewport: { width: 1440, height: 1000 } },
+    },
+    {
+      name: "studio-mobile",
+      testMatch: "**/studio.spec.ts",
+      dependencies: ["desktop", "mobile"],
       use: {
         ...devices["iPhone 13"],
         defaultBrowserType: "chromium",

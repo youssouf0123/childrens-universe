@@ -1,0 +1,29 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function admin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.contentAdmin == true;
+    }
+    function published(id, fileName) {
+      let activity = firestore.get(/databases/(default)/documents/activities/$(id)).data;
+      let path = 'activity-media/' + id + '/' + fileName;
+      return activity.status == 'published' && activity.permissionConfirmed == true
+        && (activity.mediaPath == path || activity.posterPath == path || activity.captionsPath == path);
+    }
+    match /activity-media/{id}/{fileName} {
+      allow read: if admin() || published(id, fileName);
+      allow create: if admin() && resource == null && request.resource.size > 0 && (
+        (request.resource.contentType in ['image/jpeg','image/png','image/webp'] && request.resource.size <= 10 * 1024 * 1024 && fileName.matches('^[a-zA-Z0-9-]+\\.(jpg|jpeg|png|webp)$'))
+        || (request.resource.contentType in ['video/mp4','video/webm'] && request.resource.size <= 30 * 1024 * 1024 && fileName.matches('^[a-zA-Z0-9-]+\\.(mp4|webm)$'))
+        || (request.resource.contentType == 'text/vtt' && request.resource.size <= 256 * 1024 && fileName.matches('^[a-zA-Z0-9-]+\\.vtt$'))
+      );
+      // Replacements get unique paths: an in-flight edit cannot overwrite a
+      // published file before its matching Firestore update is committed.
+      allow update: if false;
+      allow delete: if admin();
+    }
+    match /{allPaths=**} { allow read, write: if false; }
+  }
+}
