@@ -6,13 +6,14 @@ import {
   playCircleOutline,
   sparklesOutline,
 } from "ionicons/icons";
-import { SAMPLE_ACTIVITIES, type Activity } from "./model";
+import type { Activity } from "./model";
 import { mediaUrl } from "./firebase";
 import { watchActivities } from "./repository";
 
 export default function ActivityGallery() {
   const [items, setItems] = useState<Activity[]>([]);
   const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [filter, setFilter] = useState<"all" | "image" | "video">("all");
   const [selected, setSelected] = useState<Activity | null>(null);
   const [position, setPosition] = useState({ start: true, end: false });
@@ -28,10 +29,12 @@ export default function ActivityGallery() {
           false,
           (activities) => {
             setItems(activities);
+            setFailed(false);
             setLoaded(true);
           },
           () => {
             setItems([]);
+            setFailed(true);
             setLoaded(true);
           },
         );
@@ -44,8 +47,7 @@ export default function ActivityGallery() {
       unsubscribe?.();
     };
   }, []);
-  const showingSamples = items.length === 0;
-  const displayed = (showingSamples ? SAMPLE_ACTIVITIES : items).filter(
+  const displayed = items.filter(
     (item) => filter === "all" || item.kind === filter,
   );
   useEffect(() => {
@@ -68,7 +70,7 @@ export default function ActivityGallery() {
     };
   }, [items, filter]);
   const source = (activity: Activity, path = activity.mediaPath) =>
-    activity.sample ? path : mediaUrl(path);
+    mediaUrl(path);
   const move = (direction: number) => {
     const element = rail.current;
     if (!element) return;
@@ -199,43 +201,49 @@ export default function ActivityGallery() {
                 <div className="activity-meta">
                   <span>{activity.category}</span>
                   <span>
-                    {activity.sample
-                      ? "Illustrative inspiration"
-                      : new Date(
-                          `${activity.eventDate}T12:00:00`,
-                        ).toLocaleDateString("en-US", {
-                          month: "short",
-                          day: "numeric",
-                          year: "numeric",
-                        })}
+                    {new Date(
+                      `${activity.eventDate}T12:00:00`,
+                    ).toLocaleDateString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                    })}
                   </span>
                 </div>
                 <h3>{activity.title}</h3>
                 <p>{activity.caption}</p>
-                {!activity.sample && (
-                  <span className="shared-by">Shared by Mama Sy</span>
-                )}
+                <span className="shared-by">Shared by Mama Sy</span>
               </div>
             </article>
           ))}
         </div>
         {displayed.length === 0 && (
-          <div className="gallery-empty">
+          <div className="gallery-empty" role="status">
             <IonIcon aria-hidden="true" icon={sparklesOutline} />
-            <h3>A little movie magic is on its way.</h3>
+            <h3>
+              {!loaded
+                ? "Opening our little album…"
+                : failed
+                  ? "Our album will be back soon."
+                  : filter === "video"
+                    ? "A little movie magic is on its way."
+                    : "More little moments are on their way."}
+            </h3>
             <p>
-              Videos will appear here when Mama Sy shares them. Explore our
-              photo moments in the meantime.
+              {failed
+                ? "Please try again in a little while, or call Mama Sy to say hello."
+                : "Photos and videos appear here as Mama Sy shares them."}
             </p>
-            <button className="text-link" onClick={() => setFilter("image")}>
-              Explore photos
-            </button>
+            {filter !== "all" && (
+              <button className="text-link" onClick={() => setFilter("all")}>
+                Explore all moments
+              </button>
+            )}
           </div>
         )}
         <p className="gallery-note">
-          {showingSamples
-            ? "Illustrative stock photos, not our daycare. Real activity updates will appear here as Mama Sy shares them."
-            : "A few moments shared with our community. Published photos and videos are public."}
+          Real moments shared by Mama Sy. Published photos and videos are
+          public.
         </p>
       </div>
       <IonModal
@@ -282,10 +290,7 @@ export default function ActivityGallery() {
               </div>
               <div className="activity-viewer-copy">
                 <p className="eyebrow">
-                  {selected.category}{" "}
-                  {selected.sample
-                    ? "· ILLUSTRATIVE PHOTO"
-                    : "· SHARED BY MAMA SY"}
+                  {selected.category} · SHARED BY MAMA SY
                 </p>
                 <h2 id="activity-viewer-title">{selected.title}</h2>
                 <p>{selected.caption}</p>

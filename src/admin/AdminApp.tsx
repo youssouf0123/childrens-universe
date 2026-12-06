@@ -199,7 +199,12 @@ export default function AdminApp() {
                 if (!canLeave()) event.preventDefault();
               }}
             >
-              <img src="/favicon.svg" alt="" width="43" height="43" />
+              <img
+                src="/branding/logo-mark.webp"
+                alt=""
+                width="43"
+                height="43"
+              />
               <span>
                 Children Universe<small>Mama Sy’s Activity Studio</small>
               </span>

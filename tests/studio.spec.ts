@@ -92,7 +92,7 @@ test("owner can upload, draft, publish, edit, archive and delete a photo", async
     .click();
   await page
     .getByLabel("Activity photo or video")
-    .setInputFiles("public/images/inclusive/art.webp");
+    .setInputFiles("public/branding/logo-full.webp");
   await fillStory(page, title);
   const result = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa"])

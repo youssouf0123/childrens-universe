@@ -1,7 +1,10 @@
 import { lazy, Suspense, useRef, useState, type FormEvent } from "react";
 import "./activities/gallery.css";
 const ActivityGallery = lazy(() => import("./activities/ActivityGallery"));
-const ClassroomPhoto = lazy(() => import("./activities/ClassroomPhoto"));
+const PublishedPhoto = lazy(() => import("./activities/PublishedPhoto"));
+import PhotoPlaceholder from "./activities/PhotoPlaceholder";
+import type { PublishedPhotoProps } from "./activities/PublishedPhoto";
+
 import {
   IonApp,
   IonButton,
@@ -30,6 +33,14 @@ import {
 const PHONE = "+12024924898";
 const MAP =
   "https://www.google.com/maps/search/?api=1&query=2919+S+67th+St+Philadelphia+PA+19142";
+
+function DaycarePhoto(props: PublishedPhotoProps) {
+  return (
+    <Suspense fallback={<PhotoPlaceholder className={props.className} />}>
+      <PublishedPhoto {...props} />
+    </Suspense>
+  );
+}
 
 function Sun({ className = "" }: { className?: string }) {
   return (
@@ -84,36 +95,13 @@ function Logo({ light = false }: { light?: boolean }) {
       href="#home"
       aria-label="Children Universe home"
     >
-      <span className="logo-symbol">
-        <svg viewBox="0 0 64 64" aria-hidden="true">
-          <circle cx="32" cy="32" r="17" fill="#f6be7b" />
-          <ellipse
-            cx="32"
-            cy="33"
-            rx="29"
-            ry="9"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.6"
-            transform="rotate(-28 32 33)"
-          />
-          <path
-            d="M48 7v8m-4-4h8M10 47v7m-3-3.5h6"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <circle cx="26" cy="30" r="1.5" fill="currentColor" />
-          <circle cx="36" cy="30" r="1.5" fill="currentColor" />
-          <path
-            d="M27 37q5 4 9-1"
-            stroke="currentColor"
-            fill="none"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-          />
-        </svg>
-      </span>
+      <img
+        className="logo-symbol"
+        src="/branding/logo-mark.webp"
+        alt=""
+        width="64"
+        height="64"
+      />
       <span>
         Children
         <span className="logo-second">
@@ -129,8 +117,7 @@ const dayParts = [
     label: "A happy hello",
     title: "A familiar face. A fresh start.",
     body: "A warm welcome makes room for a little courage. Settling in, finding a favorite activity, and reconnecting with friends can turn a goodbye into a good beginning.",
-    image: "/images/inclusive/classroom.webp",
-    alt: "An educator joining children at a play table",
+    activityId: "icloud-8ba6f4daba77a700a7234079",
     icon: sunnyOutline,
     tag: "CONNECTION COMES FIRST",
   },
@@ -138,8 +125,7 @@ const dayParts = [
     label: "Time to explore",
     title: "Big discoveries in little moments.",
     body: "A tower to build. A color to mix. A question to ask. Hands-on play gives children a beautiful way to try things, solve problems, and make discoveries of their own.",
-    image: "/images/hero.webp",
-    alt: "Two children exploring colorful wooden building blocks",
+    activityId: "icloud-13e5e20e064e81cfe8e0e0d7",
     icon: sparklesOutline,
     tag: "FOLLOWING THEIR CURIOSITY",
   },
@@ -147,8 +133,7 @@ const dayParts = [
     label: "A little reset",
     title: "Room to slow down, too.",
     body: "Little explorers need a gentler pace sometimes. Quiet stories, a cozy pause, and a chance to recharge belong alongside all the excitement of growing.",
-    image: "/images/inclusive/friends.webp",
-    alt: "Children sharing a story with an educator",
+    activityId: "icloud-4f93cad1c6d70f3753b2640d",
     icon: bookOutline,
     tag: "A BALANCE OF PLAY & PAUSE",
   },
@@ -156,8 +141,7 @@ const dayParts = [
     label: "More to share",
     title: "Little stories to bring home.",
     body: "A new song, a kind gesture, a proud “I did it!” The small moments are the big moments. A conversation with Mama Sy is a lovely way to stay connected.",
-    image: "/images/inclusive/art.webp",
-    alt: "Children and an educator enjoying colorful play activities",
+    activityId: "icloud-17bde9838e0fe02cbee49803",
     icon: heartOutline,
     tag: "GROWING TOGETHER",
   },
@@ -349,11 +333,10 @@ export default function App() {
                 <div className="hero-art">
                   <div className="hero-orbit" />
                   <div className="hero-photo">
-                    <img
-                      src="/images/inclusive/art.webp"
+                    <DaycarePhoto
+                      activityId="icloud-e742f784805855fac054873f"
                       width="1200"
                       height="800"
-                      alt="Children painting together, each exploring their own creativity"
                       fetchPriority="high"
                     />
                   </div>
@@ -407,20 +390,16 @@ export default function App() {
             >
               <div className="container about-grid">
                 <div className="about-art">
-                  <Suspense
-                    fallback={
-                      <img
-                        className="about-photo"
-                        src="/images/inclusive/classroom.webp"
-                        width="1400"
-                        height="935"
-                        alt="Children and an educator sharing a creative play activity"
-                        loading="lazy"
-                      />
-                    }
-                  >
-                    <ClassroomPhoto />
-                  </Suspense>
+                  <DaycarePhoto
+                    activityId="icloud-359d2b439d19bcdd140a8f19"
+                    className="about-photo"
+                    width="1400"
+                    height="935"
+                    loading="lazy"
+                  />
+                  <span className="about-photo-credit">
+                    Inside Children Universe
+                  </span>
                   <div className="about-stamp">
                     <Flower />
                     <span>
@@ -619,11 +598,11 @@ export default function App() {
                   aria-labelledby={`day-tab-${day}`}
                   tabIndex={0}
                 >
-                  <img
-                    src={dayParts[day].image}
+                  <DaycarePhoto
+                    activityId={dayParts[day].activityId}
+                    className="day-photo"
                     width="1000"
                     height="667"
-                    alt={dayParts[day].alt}
                     loading="lazy"
                   />
                   <div className="day-copy">
@@ -639,8 +618,8 @@ export default function App() {
                   </div>
                 </div>
                 <p className="photo-note">
-                  A little visual inspiration. Photos are illustrative, not
-                  images of our daycare.
+                  Real moments and spaces at Children Universe, shared by Mama
+                  Sy.
                 </p>
               </div>
             </section>
@@ -1056,55 +1035,24 @@ export default function App() {
               and rates apply.
             </p>
             <p>
-              Firebase serves this website and its activity gallery. Only the
-              authorized owner signs in to manage content; visitors do not need
+              Firebase serves this website and its activity gallery. Only
+              authorized admins sign in to manage content; visitors do not need
               an account. Firebase may process standard technical request
               information. Map links open Google Maps. These providers have
               their own privacy policies.
             </p>
             <h3>About the photography</h3>
             <p>
-              The classroom photo labeled “Inside Children Universe” and the
-              activities labeled “Shared by Mama Sy” are media supplied for this
-              public website. The welcome photo, day explorer, and cards labeled
-              “Illustrative inspiration” use stock photography. Mama Sy can
-              update or remove shared activities in her studio.
+              Our photos and video show Children Universe’s spaces and shared
+              moments, supplied by Mama Sy for this public website. The colorful
+              heart logo comes from the artwork she shared. We do not use stock
+              photos of other daycares or families.
             </p>
             <p>
-              Illustrative photography is from Pexels, including{" "}
-              <a
-                href="https://www.pexels.com/photo/focused-multiethnic-kids-creating-paintings-with-watercolors-5063465/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                children painting together
-              </a>
-              ,{" "}
-              <a
-                href="https://www.pexels.com/photo/teachers-with-their-pupils-in-a-classroom-8422126/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                a shared classroom moment
-              </a>
-              , and{" "}
-              <a
-                href="https://www.pexels.com/photo/children-in-a-classroom-8363783/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                learning with friends
-              </a>
-              . Used under the{" "}
-              <a
-                href="https://www.pexels.com/license/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Pexels license
-              </a>
-              . Photo source links for all stock images are also included in our
-              source repository.
+              Authorized admins can update, archive, or remove activities in the
+              studio. Homepage photos follow their published activity: making an
+              activity private also removes its photo from the homepage.
+              Published media is public and may be saved by visitors.
             </p>
             <h3>Questions?</h3>
             <p>

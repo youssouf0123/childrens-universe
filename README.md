@@ -1,6 +1,6 @@
 # Children Universe
 
-A welcoming, responsive daycare website for **Mama Sy** in Southwest Philadelphia, built with **Ionic React, TypeScript, and Vite**. The visual direction takes inspiration from the Primrose reference while using original branding, copy, layout, and illustrations.
+A welcoming, responsive daycare website for **Mama Sy** in Southwest Philadelphia, built with **Ionic React, TypeScript, and Vite**. The visual direction takes inspiration from the Primrose reference while using the owner’s supplied branding and photography with original copy, layout, and illustrations.
 
 - **Live site:** https://childrens-universe-philly.web.app
 - **GitHub:** https://github.com/youssouf0123/childrens-universe
@@ -12,7 +12,7 @@ A welcoming, responsive daycare website for **Mama Sy** in Southwest Philadelphi
 
 The Ionic React site is served by **Firebase Hosting**, with **Firebase Authentication** for the approved Google accounts, **Cloud Firestore** for activity metadata, and **Cloud Storage for Firebase** for photos/videos. There is no separate application server, Cloud Function, or custom backend.
 
-The [Activity Studio guide](ACTIVITY_STUDIO.md) explains how Mama Sy can add, edit, publish, feature, archive, and delete activity media at **https://childrens-universe-philly.web.app/admin**. Drafts are private; only deliberately published activities appear on the public carousel. Sample cards are explicitly labeled illustrative and are replaced by real published activities automatically.
+The [Activity Studio guide](ACTIVITY_STUDIO.md) explains how Mama Sy can add, edit, publish, feature, archive, and delete activity media at **https://childrens-universe-philly.web.app/admin**. Drafts are private; only deliberately published activities appear on the public carousel. The gallery contains only published daycare media; it does not substitute stock photos while loading or when empty.
 
 The visit planner still prepares an SMS addressed to Mama Sy rather than storing family inquiries. The visitor chooses to send it through their own messaging app. No family contact database or parent account system is introduced.
 
@@ -70,7 +70,7 @@ To run public/read-only checks against the deployed site:
 PLAYWRIGHT_BASE_URL=https://childrens-universe-philly.web.app npm test
 ```
 
-Firebase client settings in `src/firebase-config.json` are public web-app identifiers, not admin credentials. The Firebase 12 application/compat packages are pinned centrally to avoid duplicate application registries; the gRPC dependency is overridden to its patched 1.14 release. Keep those overrides in place until testing an SDK upgrade. Google Font files, illustrative images, and illustrations are served locally. Shared daycare media is served from Firebase Storage; Firebase is the only content backend.
+Firebase client settings in `src/firebase-config.json` are public web-app identifiers, not admin credentials. The Firebase 12 application/compat packages are pinned centrally to avoid duplicate application registries; the gRPC dependency is overridden to its patched 1.14 release. Keep those overrides in place until testing an SDK upgrade. Google Font files, business logo assets, and illustrations are served locally. Shared daycare media is served from Firebase Storage; Firebase is the only content backend.
 
 ## Deploy to Firebase
 
@@ -88,27 +88,21 @@ npm run deploy
 
 Only the daycare name, owner name, address, and phone number were supplied as business facts. Hours, tuition, availability, age eligibility, licensing, credentials, meal arrangements, and policies must be confirmed directly with Mama Sy. The site does not invent testimonials, accreditations, exact schedules, or enrollment promises.
 
-The activity carousel includes the owner-supplied iCloud media: 13 photos and a 34-second video, published December 6, 2026. These files are stored in Firebase Storage, outside the public repository, and are editable through the studio. The “Our story” photo follows the published classroom activity and falls back to a labeled stock image if it is removed or made private. The welcome photo, day explorer, and sample activity cards use **illustrative stock photography**, identified on the page and in the photo credits. Real activities are labeled “Shared by Mama Sy.” See [the studio guide](ACTIVITY_STUDIO.md) for import details and management instructions.
+The homepage and activity carousel use the owner-supplied iCloud media: 13 photos and a 34-second video, published December 6, 2026. These files remain in Firebase Storage, outside the public repository, and are editable through the studio. Homepage photos follow the matching published activity; replacing its photo updates the homepage, while making it private or deleting it shows a branded placeholder. No stock photos or sample activity cards are served. See [the studio guide](ACTIVITY_STUDIO.md) for the homepage photo mapping.
+
+The header, footer, map pin, studio, favicon, app icons, and social preview use the colorful heart artwork from the supplied business logo. Only derived business branding assets are included in the public repository; source originals and photos of children remain outside it.
 
 ### Content references
 
 The [Primrose Dublin Riverside gallery](https://www.primroseschools.com/schools/dublin-riverside) informed the use of short captions explaining what children discover. The [KinderCare App FAQ](https://classroom.kindercare.com/faq) reinforced the distinction between public highlights and private family updates. Children Universe uses a public, permission-confirmed activity gallery; it does not replicate a parent journal or claim those schools' programs.
 
-### Photo credits
+### Media and design credits
 
-Photos are downloaded from Pexels, optimized to WebP, and served locally under the [Pexels license](https://www.pexels.com/license/):
+Photography, video, and the colorful heart business logo were supplied by Mama Sy through the shared iCloud album. Original files and provenance are retained locally under the ignored `.firebase/imports/icloud-20261206/` directory. The earlier stock photos and planet logo have been removed from the deployed assets.
 
-- `public/images/inclusive/art.webp`: [Pexels — Focused Multiethnic Kids Painting](https://www.pexels.com/photo/focused-multiethnic-kids-creating-paintings-with-watercolors-5063465/).
-- `public/images/inclusive/classroom.webp`: [Pexels — Teachers with Their Pupils](https://www.pexels.com/photo/teachers-with-their-pupils-in-a-classroom-8422126/).
-- `public/images/inclusive/friends.webp`: [Pexels — Children in a Classroom](https://www.pexels.com/photo/children-in-a-classroom-8363783/).
-- `public/images/hero.webp`: [Yan Krukau — Two Boys Playing With Wooden Blocks](https://www.pexels.com/photo/two-boys-playing-with-wooden-blocks-in-a-room-8612970/).
-- `public/images/together.webp`: [Ksenia Chernaya — A Woman Playing With Children](https://www.pexels.com/photo/a-woman-playing-with-the-children-in-the-school-8535183/).
-- `public/images/storytime.webp`: [Yan Krukau — School Teacher Showing a Book](https://www.pexels.com/photo/school-teacher-showing-a-book-to-the-children-8613091/).
-- `public/images/play.webp`: [Ksenia Chernaya — Kids Holding Colorful Balls](https://www.pexels.com/photo/kids-holding-colorful-balls-while-listening-to-their-teacher-8535234/).
+DM Sans and Fraunces are self-hosted Google Fonts, used under the SIL Open Font License; their license files are in `public/fonts/`. The sun, flower, rainbow, blocks, and neighborhood illustration are original SVG/CSS artwork. The neighborhood illustration is not a geographic map; the map link opens Google Maps with the exact supplied address.
 
-DM Sans and Fraunces are self-hosted Google Fonts, used under the SIL Open Font License; their license files are in `public/fonts/`. The planet logo, sun, flower, rainbow, blocks, and neighborhood illustration are original SVG/CSS artwork. The neighborhood illustration is not a geographic map; the map link opens Google Maps with the exact supplied address.
-
-`scripts/generate-social-card.mjs` generates the social preview image from the project's own fonts and vector artwork using Playwright:
+`scripts/generate-social-card.mjs` generates the social preview image from the supplied business logo and the project's fonts using Playwright:
 
 ```sh
 node scripts/generate-social-card.mjs

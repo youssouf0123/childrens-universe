@@ -26,7 +26,6 @@ export interface Activity {
   featured: boolean;
   revision: number;
   createdBy: string;
-  sample?: boolean;
 }
 export type ActivityDetails = Pick<
   Activity,
@@ -68,57 +67,3 @@ export function sortActivities(activities: Activity[]) {
       a.id.localeCompare(b.id),
   );
 }
-
-export const SAMPLE_ACTIVITIES: Activity[] = [
-  {
-    id: "sample-art",
-    title: "A little color. A lot of imagination.",
-    caption:
-      "Paint, paper, and the freedom to make something wonderfully your own.",
-    alt: "Three children painting together at a table",
-    category: "Creative play",
-    mediaPath: "/images/inclusive/art.webp",
-  },
-  {
-    id: "sample-together",
-    title: "Everyone brings a little spark.",
-    caption:
-      "Listening, sharing, and finding the joy of discovering something together.",
-    alt: "A group of children sharing a classroom moment with their teachers",
-    category: "Friendship",
-    mediaPath: "/images/inclusive/classroom.webp",
-  },
-  {
-    id: "sample-story",
-    title: "Room for every little voice.",
-    caption:
-      "A shared story can open the door to questions, conversations, and new ideas.",
-    alt: "Children learning together with an educator at a blue table",
-    category: "Story time",
-    mediaPath: "/images/inclusive/friends.webp",
-  },
-  {
-    id: "sample-discover",
-    title: "Small hands. Big discoveries.",
-    caption:
-      "Building and trying again, one colorful little discovery at a time.",
-    alt: "Young children playing with colorful building blocks",
-    category: "Little discoveries",
-    mediaPath: "/images/hero.webp",
-  },
-].map((item) => ({
-  ...item,
-  category: item.category as Category,
-  eventDate: "",
-  kind: "image",
-  status: "published",
-  posterPath: "",
-  captionsPath: "",
-  transcript: "",
-  silentVideo: true,
-  permissionConfirmed: true,
-  featured: false,
-  revision: 0,
-  createdBy: "",
-  sample: true,
-}));

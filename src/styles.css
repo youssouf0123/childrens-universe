@@ -241,6 +241,8 @@ summary:focus-visible,
 }
 .logo-symbol {
   display: block;
+  object-fit: contain;
+  border-radius: 12px;
   width: 58px;
   height: 58px;
 }
@@ -380,16 +382,17 @@ summary:focus-visible,
 .hero-photo {
   position: absolute;
   inset: 14px 10px 12px 18px;
-  border-radius: 46% 45% 30% 30%;
+  border-radius: 24px 24px 70px 24px;
   overflow: hidden;
   background: #d4dec7;
-  transform: rotate(3deg);
+  transform: none;
 }
 .hero-photo img {
   height: 100%;
   width: 100%;
-  object-position: 50% 45%;
-  transform: rotate(-3deg) scale(1.1);
+  object-position: center;
+  object-fit: contain;
+  transform: none;
 }
 .hero-orbit {
   position: absolute;
@@ -812,12 +815,14 @@ summary:focus-visible,
   background: #f0eee5;
   min-height: 350px;
 }
-.day-panel > img {
+.day-panel > .day-photo {
   height: 100%;
   width: 100%;
   max-height: 400px;
   aspect-ratio: 1.4;
   object-position: center 45%;
+  object-fit: contain;
+  background: #e3e8dd;
 }
 .day-copy {
   padding: 47px 47px;
@@ -1631,7 +1636,7 @@ details[open] .faq-plus::after {
   .day-copy > p {
     font-size: 0.79rem;
   }
-  .day-panel > img {
+  .day-panel > .day-photo {
     aspect-ratio: 1;
     max-height: none;
   }
@@ -1807,12 +1812,12 @@ details[open] .faq-plus::after {
   }
   .hero-photo {
     inset: 10px 12px 15px 14px;
-    border-radius: 42% 45% 27% 28%;
-    transform: rotate(2deg);
+    border-radius: 20px 20px 50px 20px;
+    transform: none;
   }
   .hero-photo img {
-    object-position: 50% 47%;
-    transform: rotate(-2deg) scale(1.1);
+    object-position: center;
+    transform: none;
   }
   .hero-orbit {
     inset: 6px 0 8px 4px;
@@ -2026,7 +2031,7 @@ details[open] .faq-plus::after {
     grid-template-columns: 1fr;
     min-height: 0;
   }
-  .day-panel > img {
+  .day-panel > .day-photo {
     aspect-ratio: 1.55;
     max-height: 300px;
   }
@@ -2460,4 +2465,30 @@ details[open] .faq-plus::after {
   .form-row label > span {
     font-size: 0.75rem;
   }
+}
+
+.photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 160px;
+  width: 100%;
+  height: 100%;
+  background: #edf0e7;
+  color: var(--green);
+  font-family: Fraunces, serif;
+  font-size: 1.15rem;
+  text-align: center;
+}
+.photo-placeholder > img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  border-radius: 16px;
+}
+.hero-photo > .photo-placeholder > img {
+  width: 110px;
+  height: 110px;
 }
