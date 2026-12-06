@@ -28,6 +28,14 @@ test("correct daycare details, local assets, and no runtime errors", async ({
     "href",
     "tel:+12024924898",
   );
+  // The live gallery replaces illustrative cards after its first snapshot.
+  // Check the settled content, including the remotely managed classroom photo.
+  await expect(page.locator(".about-photo-credit")).toBeAttached();
+  await page.locator("#activities").scrollIntoViewIfNeeded();
+  await expect(page.locator("#activities")).toHaveAttribute(
+    "aria-busy",
+    "false",
+  );
   for (const image of await page.locator("img").all()) {
     await image.scrollIntoViewIfNeeded();
     await expect
@@ -86,7 +94,19 @@ test("visit request validates, prepares a text, and does not submit data", async
 }) => {
   const externalPosts: string[] = [];
   page.on("request", (request) => {
-    if (request.method() === "POST") externalPosts.push(request.url());
+    if (request.method() !== "POST") return;
+    // Firestore uses POST for its read-only snapshot listener. Gallery reads
+    // are expected, but the visit planner must never submit the family's data.
+    const url = new URL(request.url());
+    const firestoreRead =
+      (url.hostname === "firestore.googleapis.com" ||
+        url.hostname === "127.0.0.1") &&
+      url.pathname === "/google.firestore.v1.Firestore/Listen/channel";
+    if (
+      !firestoreRead ||
+      request.postData()?.includes("Could we discuss the weekly schedule?")
+    )
+      externalPosts.push(request.url());
   });
   await page.goto("/");
   await page.getByRole("button", { name: "Come say hello" }).click();

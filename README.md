@@ -70,7 +70,7 @@ To run public/read-only checks against the deployed site:
 PLAYWRIGHT_BASE_URL=https://childrens-universe-philly.web.app npm test
 ```
 
-Firebase client settings in `src/firebase-config.json` are public web-app identifiers, not admin credentials. The Firebase 12 application/compat packages are pinned centrally to avoid duplicate application registries; the gRPC dependency is overridden to its patched 1.14 release. Keep those overrides in place until testing an SDK upgrade. Google Font files, images, and illustrations are served locally; Firebase is the only content backend.
+Firebase client settings in `src/firebase-config.json` are public web-app identifiers, not admin credentials. The Firebase 12 application/compat packages are pinned centrally to avoid duplicate application registries; the gRPC dependency is overridden to its patched 1.14 release. Keep those overrides in place until testing an SDK upgrade. Google Font files, illustrative images, and illustrations are served locally. Shared daycare media is served from Firebase Storage; Firebase is the only content backend.
 
 ## Deploy to Firebase
 
@@ -88,7 +88,7 @@ npm run deploy
 
 Only the daycare name, owner name, address, and phone number were supplied as business facts. Hours, tuition, availability, age eligibility, licensing, credentials, meal arrangements, and policies must be confirmed directly with Mama Sy. The site does not invent testimonials, accreditations, exact schedules, or enrollment promises.
 
-Welcome-page photography and sample activity cards are **illustrative stock photography**, explicitly identified on the page and in the photo credits. It is not represented as the actual daycare, its staff, or enrolled children. Real activities added through the studio are labeled “Shared by Mama Sy.” Replace it with approved real daycare photos when available.
+The activity carousel includes the owner-supplied iCloud media: 13 photos and a 34-second video, published December 6, 2026. These files are stored in Firebase Storage, outside the public repository, and are editable through the studio. The “Our story” photo follows the published classroom activity and falls back to a labeled stock image if it is removed or made private. The welcome photo, day explorer, and sample activity cards use **illustrative stock photography**, identified on the page and in the photo credits. Real activities are labeled “Shared by Mama Sy.” See [the studio guide](ACTIVITY_STUDIO.md) for import details and management instructions.
 
 ### Content references
 

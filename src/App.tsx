@@ -1,6 +1,7 @@
 import { lazy, Suspense, useRef, useState, type FormEvent } from "react";
 import "./activities/gallery.css";
 const ActivityGallery = lazy(() => import("./activities/ActivityGallery"));
+const ClassroomPhoto = lazy(() => import("./activities/ClassroomPhoto"));
 import {
   IonApp,
   IonButton,
@@ -406,14 +407,20 @@ export default function App() {
             >
               <div className="container about-grid">
                 <div className="about-art">
-                  <img
-                    className="about-photo"
-                    src="/images/inclusive/classroom.webp"
-                    width="1400"
-                    height="935"
-                    alt="Children and an educator sharing a creative play activity"
-                    loading="lazy"
-                  />
+                  <Suspense
+                    fallback={
+                      <img
+                        className="about-photo"
+                        src="/images/inclusive/classroom.webp"
+                        width="1400"
+                        height="935"
+                        alt="Children and an educator sharing a creative play activity"
+                        loading="lazy"
+                      />
+                    }
+                  >
+                    <ClassroomPhoto />
+                  </Suspense>
                   <div className="about-stamp">
                     <Flower />
                     <span>
@@ -1057,11 +1064,11 @@ export default function App() {
             </p>
             <h3>About the photography</h3>
             <p>
-              The welcome-page photos and activity cards labeled “Illustrative
-              inspiration” are stock photography, not images of Children
-              Universe or its families. Activities shared by Mama Sy are labeled
-              separately and are published on this public website with her
-              permission confirmation.
+              The classroom photo labeled “Inside Children Universe” and the
+              activities labeled “Shared by Mama Sy” are media supplied for this
+              public website. The welcome photo, day explorer, and cards labeled
+              “Illustrative inspiration” use stock photography. Mama Sy can
+              update or remove shared activities in her studio.
             </p>
             <p>
               Illustrative photography is from Pexels, including{" "}

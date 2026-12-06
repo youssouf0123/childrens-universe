@@ -499,6 +499,18 @@ summary:focus-visible,
   border-radius: 100px 8px 8px 8px;
   object-position: 45% 50%;
 }
+.about-photo-credit {
+  position: absolute;
+  bottom: 44px;
+  left: 16px;
+  max-width: calc(100% - 150px);
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--cream);
+  color: var(--green);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
 .about-art::before {
   content: "";
   position: absolute;

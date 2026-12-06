@@ -6,6 +6,10 @@ test("public activity carousel filters, slides, and opens a photo", async ({
 }) => {
   await page.goto("/");
   await page.locator("#activities").scrollIntoViewIfNeeded();
+  await expect(page.locator("#activities")).toHaveAttribute(
+    "aria-busy",
+    "false",
+  );
   await expect(
     page.getByRole("heading", { name: /Moments from.*our little universe/ }),
   ).toBeVisible();

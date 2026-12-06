@@ -23,7 +23,11 @@ Photos are resized to at most 1920 pixels and re-encoded in the browser, removin
 
 Published images and videos are public and can be downloaded or copied by visitors. Archiving removes access through the site and its normal media URLs, but cannot recall copies that people already saved. Use approved media and avoid children’s full names or private family details.
 
-The public site displays up to 30 published activities; the studio shows the latest 100 updates. The starter examples are labeled illustrative and disappear when real activities are published. The home-page photographs remain illustrative stock photos until replaced in the source.
+The public site displays up to 30 published activities; the studio shows the latest 100 updates. The starter examples are labeled illustrative and disappear when real activities are published. The shared iCloud album was imported on December 6, 2026 as 13 photos and one full-length video, with captions and descriptions. Live Photo motion companions are represented once as still photos. The import is attributed to an approved admin and all items can be managed normally in the studio.
+
+The “Our story” classroom photo follows the published activity `icloud-359d2b439d19bcdd140a8f19` (“So many ways to play”). Replacing that activity’s image or description updates this photo too. Making it private or deleting it restores the labeled illustrative photo. The welcome photo and day explorer still use illustrative stock photography.
+
+The source originals, import manifest, and upload receipt are retained locally under the ignored `.firebase/imports/icloud-20261206/` directory, outside the public repository. Public derivatives have photo location/camera metadata removed. One archive photo has no capture date; its caption explicitly identifies December 6, 2026 as its sharing date. The logo screenshot was cropped to its artwork, and the welcome portrait was cropped to exclude desk documents. Some indistinct video speech is identified as such in the English captions.
 
 ## Troubleshooting
 

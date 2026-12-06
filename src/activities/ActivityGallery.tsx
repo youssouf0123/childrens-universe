@@ -12,6 +12,7 @@ import { watchActivities } from "./repository";
 
 export default function ActivityGallery() {
   const [items, setItems] = useState<Activity[]>([]);
+  const [loaded, setLoaded] = useState(false);
   const [filter, setFilter] = useState<"all" | "image" | "video">("all");
   const [selected, setSelected] = useState<Activity | null>(null);
   const [position, setPosition] = useState({ start: true, end: false });
@@ -23,7 +24,17 @@ export default function ActivityGallery() {
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        unsubscribe = watchActivities(false, setItems, () => setItems([]));
+        unsubscribe = watchActivities(
+          false,
+          (activities) => {
+            setItems(activities);
+            setLoaded(true);
+          },
+          () => {
+            setItems([]);
+            setLoaded(true);
+          },
+        );
       },
       { rootMargin: "300px" },
     );
@@ -78,6 +89,7 @@ export default function ActivityGallery() {
       id="activities"
       className="activities-section section-pad"
       aria-labelledby="activities-title"
+      aria-busy={!loaded}
     >
       <div className="container">
         <div className="section-heading activity-heading">
