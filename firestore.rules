@@ -23,7 +23,7 @@ service cloud.firestore {
         && d.transcript is string && d.transcript.size() <= 2000
         && d.silentVideo is bool && d.permissionConfirmed is bool && d.featured is bool
         && d.revision is int && d.revision >= 1
-        && d.createdBy == request.auth.uid
+        && d.createdBy is string && d.createdBy.size() > 0
         && d.createdAt is timestamp && d.updatedAt == request.time
         && (d.status != 'published' || d.permissionConfirmed == true)
         && (d.kind != 'image' || (d.posterPath == '' && d.captionsPath == '' && d.transcript == ''))
@@ -32,7 +32,7 @@ service cloud.firestore {
     match /activities/{id} {
       allow get: if admin() || resource.data.status == 'published';
       allow list: if admin() || (resource.data.status == 'published' && request.query.limit != null && request.query.limit <= 30);
-      allow create: if admin() && validActivity(id) && request.resource.data.createdAt == request.time && request.resource.data.revision == 1;
+      allow create: if admin() && validActivity(id) && request.resource.data.createdBy == request.auth.uid && request.resource.data.createdAt == request.time && request.resource.data.revision == 1;
       allow update: if admin() && validActivity(id) && request.resource.data.createdAt == resource.data.createdAt && request.resource.data.createdBy == resource.data.createdBy && request.resource.data.revision == resource.data.revision + 1;
       allow delete: if admin();
     }

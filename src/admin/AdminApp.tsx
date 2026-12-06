@@ -246,7 +246,7 @@ export default function AdminApp() {
                   <>
                     <p className="admin-error" role="alert">
                       This Google account is not authorized to manage Children
-                      Universe. Only Mama Sy’s approved account can continue.
+                      Universe. Only approved admin accounts can continue.
                     </p>
                     <p className="signed-in-email">Signed in as {user.email}</p>
                     <button
@@ -292,8 +292,8 @@ export default function AdminApp() {
                       </button>
                     )}
                     <p className="login-note">
-                      Only the approved account can edit or upload. There is no
-                      public registration.
+                      Only approved admin accounts can edit or upload. There is
+                      no public registration.
                     </p>
                   </>
                 )}

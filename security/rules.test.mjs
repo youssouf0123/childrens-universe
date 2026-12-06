@@ -213,6 +213,43 @@ test("updates require a fresh revision and cannot alter the creator", async () =
   );
 });
 
+test("a second verified admin can edit shared activities without taking ownership", async () => {
+  const second = environment.authenticatedContext("second-admin", {
+    contentAdmin: true,
+    email_verified: true,
+    email: "second@example.test",
+  });
+  await setDoc(doc(owner().firestore(), "activities/moment"), base());
+  await assertSucceeds(getDoc(doc(second.firestore(), "activities/moment")));
+  await assertSucceeds(
+    updateDoc(doc(second.firestore(), "activities/moment"), {
+      title: "Updated by another authorized admin",
+      revision: 2,
+      updatedAt: serverTimestamp(),
+    }),
+  );
+  await assertSucceeds(
+    updateDoc(doc(owner().firestore(), "activities/moment"), {
+      caption: "The original admin can still manage this activity.",
+      revision: 3,
+      updatedAt: serverTimestamp(),
+    }),
+  );
+  await assertFails(
+    setDoc(doc(second.firestore(), "activities/spoofed"), {
+      ...base(),
+      mediaPath: "activity-media/spoofed/photo.webp",
+    }),
+  );
+  await assertFails(
+    updateDoc(doc(second.firestore(), "activities/moment"), {
+      createdBy: "second-admin",
+      revision: 4,
+      updatedAt: serverTimestamp(),
+    }),
+  );
+});
+
 test("only the owner can upload, and unsafe types, oversized files, and overwrites are rejected", async () => {
   const path = "activity-media/moment/photo.webp";
   await assertFails(

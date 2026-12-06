@@ -20,25 +20,11 @@ try {
   if (error.code !== "auth/user-not-found") throw error;
   owner = await auth.createUser({ email, displayName: "Mama Sy" });
 }
-// This project has exactly one content owner. Revoke any previous content-admin
-// grants before assigning a different owner, without altering other claims.
-let pageToken;
-do {
-  const users = await auth.listUsers(1000, pageToken);
-  for (const user of users.users) {
-    if (user.uid !== owner.uid && user.customClaims?.contentAdmin) {
-      const claims = { ...user.customClaims };
-      delete claims.contentAdmin;
-      await auth.setCustomUserClaims(user.uid, claims);
-      await auth.revokeRefreshTokens(user.uid);
-    }
-  }
-  pageToken = users.pageToken;
-} while (pageToken);
+// Adding an administrator preserves all existing administrators and claims.
 await auth.setCustomUserClaims(owner.uid, {
   ...owner.customClaims,
   contentAdmin: true,
 });
 console.log(
-  `Content management is assigned to ${email}. Sign out and in with Google to refresh access.`,
+  `Admin access added for ${email}. Existing admins are unchanged. Sign out and in with Google to refresh access.`,
 );

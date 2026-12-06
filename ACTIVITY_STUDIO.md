@@ -1,6 +1,6 @@
 # Mama Sy’s Activity Studio
 
-Open **https://childrens-universe-philly.web.app/admin** and choose **Continue with Google** using the approved account. Only that account has content-management permission. Visitors do not need to sign in to browse published activities.
+Open **https://childrens-universe-philly.web.app/admin** and choose **Continue with Google** using an approved admin account. Only explicitly authorized accounts have content-management permission. Visitors do not need to sign in to browse published activities.
 
 ## Add a photo or video
 

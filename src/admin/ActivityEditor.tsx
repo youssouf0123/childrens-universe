@@ -160,7 +160,7 @@ export default function ActivityEditor({
           ? "Saved. An older media file could not be removed; contact the project owner for cleanup."
           : status === "published"
             ? "Activity published. It is now on the website."
-            : "Draft saved. Only Mama Sy can see it.",
+            : "Draft saved. Only approved admins can see it.",
       );
     } catch (problem) {
       setError(

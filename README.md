@@ -10,7 +10,7 @@ A welcoming, responsive daycare website for **Mama Sy** in Southwest Philadelphi
 
 ## Simple Firebase architecture
 
-The Ionic React site is served by **Firebase Hosting**, with **Firebase Authentication** for the single approved Google account, **Cloud Firestore** for activity metadata, and **Cloud Storage for Firebase** for photos/videos. There is no separate application server, Cloud Function, or custom backend.
+The Ionic React site is served by **Firebase Hosting**, with **Firebase Authentication** for the approved Google accounts, **Cloud Firestore** for activity metadata, and **Cloud Storage for Firebase** for photos/videos. There is no separate application server, Cloud Function, or custom backend.
 
 The [Activity Studio guide](ACTIVITY_STUDIO.md) explains how Mama Sy can add, edit, publish, feature, archive, and delete activity media at **https://childrens-universe-philly.web.app/admin**. Drafts are private; only deliberately published activities appear on the public carousel. Sample cards are explicitly labeled illustrative and are replaced by real published activities automatically.
 
@@ -27,7 +27,7 @@ The visit planner still prepares an SMS addressed to Mama Sy rather than storing
 - File types, upload sizes, data fields, permission confirmation, revision increments, and video descriptions/captions are validated by security rules as well as the UI. There is no anonymous upload preset or owner access based only on client-side email checks.
 - Auth sessions use session persistence. Google sign-in is the only configured provider. The first verified Google login activates the previously assigned owner claim; no password needs to be shared.
 
-A project administrator can transfer the single content-owner role locally, using Application Default Credentials, with `node scripts/grant-admin.mjs owner@example.com`. This revokes previous content-admin grants and refresh tokens. Previously issued ID tokens can remain valid until expiration (normally up to one hour); this is a Firebase token-lifetime limitation. Never deploy this administration script as a public endpoint.
+A project administrator can add an approved content administrator locally, using Application Default Credentials, with `node scripts/grant-admin.mjs admin@example.com`. This preserves existing administrators and other custom claims. Authorized admins can manage shared activities while each activity’s original creator remains unchanged. Never deploy this administration script as a public endpoint.
 
 ## Run locally
 
@@ -62,7 +62,7 @@ For full verification, install Java 21+ and Firebase CLI 15.38.1+, stop any othe
 npm run test:firebase
 ```
 
-The script uses Firebase CLI 15.38.1 (which fixes the old Storage emulator concurrency hang). This runs six security-rule tests, then the browser suite including photo/video uploads, private drafts, live publishing, editing, archiving, deleting, and rejecting another signed-in account. Tests use synthetic/emulated accounts and a one-second generated video fixture; they never log into or write to production. The test-only unsigned Auth Emulator tokens are absent from the production build.
+The script uses Firebase CLI 15.38.1 (which fixes the old Storage emulator concurrency hang). This runs seven security-rule tests, then the browser suite including photo/video uploads, private drafts, live publishing, editing, archiving, deleting, and rejecting another signed-in account. Tests use synthetic/emulated accounts and a one-second generated video fixture; they never log into or write to production. The test-only unsigned Auth Emulator tokens are absent from the production build.
 
 To run public/read-only checks against the deployed site:
 
