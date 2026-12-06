@@ -7,6 +7,9 @@ test("correct daycare details, local assets, and no runtime errors", async ({
   const errors: string[] = [];
   const brokenAssets: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
   page.on("response", (response) => {
     if (
       response.status() >= 400 &&
@@ -139,6 +142,11 @@ test("no serious accessibility violations on page or visit planner", async ({
     })),
   ).toEqual([]);
   await page.getByRole("button", { name: "Come say hello" }).click();
+  // Ionic animates opacity on presentation. Scan the final dialog rather than
+  // transient, partially transparent text during the entrance animation.
+  await expect(
+    page.locator("ion-modal.show-modal").locator('[part="content"]'),
+  ).toHaveCSS("opacity", "1");
   const modalResults = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
     .analyze();
